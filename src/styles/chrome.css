@@ -1,4 +1,5 @@
 /* Header, navigation, footer, mobile action bar */
+:root { --bar: 0px; } /* height of the bottom action bar */
 .site-header { position: sticky; top: 0; z-index: 20; height: var(--header); background: var(--paper); border-bottom: 1px solid var(--line); }
 .header-row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
@@ -33,7 +34,7 @@
 .action-bar { display: none; }
 
 @media (max-width: 899px) {
-  :root { --header: 4.25rem; }
+  :root { --header: 4.25rem; --bar: 4.25rem; }
   .menu-toggle { display: block; }
   .site-nav { position: fixed; inset: var(--header) 0 0 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem var(--gutter) 3rem; overflow-y: auto; background: var(--paper); }
   .site-nav[data-open='true'] { display: flex; }
@@ -49,4 +50,30 @@
   .site-footer { padding-bottom: 4.5rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
+}
+
+/* Very narrow phones */
+@media (max-width: 339px) {
+  .logo { gap: 0.5rem; }
+  .logo b { font-size: 1.35rem; }
+  .logo small { font-size: 0.65rem; white-space: nowrap; }
+}
+
+/* Phones held sideways: give the content more of the screen */
+@media (max-height: 500px) and (max-width: 899px) {
+  :root { --header: 3.5rem; --bar: 3.6rem; }
+  .action-bar { padding-block: 0.4rem calc(0.4rem + env(safe-area-inset-bottom)); }
+  .action-bar a { min-height: 2.75rem; }
+}
+
+/* Give the contact column room so an email address never breaks mid-word */
+@media (min-width: 900px) and (max-width: 1299px) {
+  .footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1.5fr; gap: 1.75rem; }
+}
+@media (max-width: 899px) {
+  .footer-grid > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 339px) {
+  .action-bar { gap: 0.4rem; }
+  .action-bar a { padding-inline: 0.6rem; font-size: 0.95rem; }
 }

@@ -6,6 +6,18 @@
 .dock-whatsapp { background: #25d366; color: #0b2415; }
 .dock-mail { background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
 
+/* Narrower desktops and tablets: slimmer buttons tucked into the page margin */
+@media (max-width: 1599px) {
+  .contact-dock { right: 0.25rem; }
+  .contact-dock a { min-width: 2.75rem; height: 2.75rem; padding: 0 0.65rem; }
+  .contact-dock svg { width: 1.35rem; height: 1.35rem; }
+}
+
 @media (max-width: 899px) {
   .contact-dock { display: none; }
+}
+
+/* Leave a page margin wide enough for the buttons on tablets and small laptops. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  :root { --gutter: 3.25rem; }
 }
