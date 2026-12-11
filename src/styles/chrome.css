@@ -1,0 +1,52 @@
+/* Header, navigation, footer, mobile action bar */
+.site-header { position: sticky; top: 0; z-index: 20; height: var(--header); background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.logo { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.logo svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.logo b { display: block; font: 440 1.55rem/1 var(--serif); letter-spacing: -0.01em; }
+.logo small { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--muted); }
+
+.site-nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.25rem); }
+.nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: 0.975rem; font-weight: 500; text-decoration: none; }
+.nav-link:hover { text-decoration: underline; }
+.dropdown { position: relative; }
+.dropdown > button::after { content: ''; width: 0.4rem; height: 0.4rem; margin-left: 0.5rem; border: solid currentColor; border-width: 0 1px 1px 0; rotate: 45deg; translate: 0 -0.12rem; }
+.dropdown-panel { position: absolute; top: calc(100% + 0.9rem); left: -1.5rem; width: 21rem; padding: 0.5rem 0; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1.5rem 3rem -1.5rem rgb(20 33 29 / 0.28); visibility: hidden; opacity: 0; transition: opacity 0.18s, visibility 0.18s; }
+.dropdown-panel[data-open='true'] { visibility: visible; opacity: 1; }
+.dropdown-panel a { display: block; padding: 0.7rem 1.5rem; text-decoration: none; }
+.dropdown-panel a:hover { background: var(--paper-2); }
+.dropdown-panel strong { display: block; font-weight: 560; }
+.dropdown-panel span { display: block; font-size: 0.875rem; color: var(--muted); }
+.menu-toggle { display: none; min-height: 2.75rem; padding: 0 1rem; background: none; border: 1px solid var(--ink); border-radius: 2px; }
+
+.site-footer { padding-top: clamp(3.5rem, 6vw, 5.5rem); background: var(--ink); color: #dfe4dd; font-size: 0.975rem; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
+.footer-brand p { margin-top: 1.25rem; max-width: 18rem; color: #aab6ae; }
+.site-footer .logo small { color: #aab6ae; }
+.site-footer h2 { margin-bottom: 0.75rem; font: 600 0.9rem var(--sans); color: #aab6ae; letter-spacing: 0; }
+.site-footer li a { display: inline-block; padding: 0.3rem 0; text-decoration: none; overflow-wrap: anywhere; }
+.site-footer li a:hover { text-decoration: underline; }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 1px solid #31423c; font-size: 0.85rem; color: #aab6ae; }
+.footer-base p { margin: 0; }
+
+.action-bar { display: none; }
+
+@media (max-width: 899px) {
+  :root { --header: 4.25rem; }
+  .menu-toggle { display: block; }
+  .site-nav { position: fixed; inset: var(--header) 0 0 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem var(--gutter) 3rem; overflow-y: auto; background: var(--paper); }
+  .site-nav[data-open='true'] { display: flex; }
+  .site-nav > .nav-link, .dropdown > .nav-link { width: 100%; justify-content: space-between; min-height: 3.5rem; flex-shrink: 0; border-bottom: 1px solid var(--line); font-size: 1.15rem; }
+  .site-nav > .button { margin-top: 1.5rem; min-height: 3.25rem; flex-shrink: 0; }
+  .dropdown-panel { position: static; display: none; width: auto; padding: 0; border: 0; box-shadow: none; visibility: visible; opacity: 1; }
+  .dropdown-panel[data-open='true'] { display: block; }
+  .dropdown-panel a { padding-inline: 0.75rem; }
+
+  .action-bar { display: flex; position: fixed; inset: auto 0 0 0; z-index: 15; gap: 0.5rem; padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+  .action-bar a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 3rem; border: 1px solid var(--ink); border-radius: 2px; font-weight: 560; text-decoration: none; }
+  .action-bar .primary { flex: 2; background: var(--oxide); border-color: var(--oxide); color: #fff; }
+  .site-footer { padding-bottom: 4.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}

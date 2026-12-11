@@ -1,0 +1,143 @@
+{
+  "hero-dining": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 1500
+  },
+  "light-wall": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 1600
+  },
+  "living-room": {
+    "widths": [
+      640,
+      1200,
+      1920
+    ],
+    "width": 1920,
+    "height": 1440
+  },
+  "kitchen-island": {
+    "widths": [
+      640,
+      1200,
+      1920
+    ],
+    "width": 1920,
+    "height": 1440
+  },
+  "dressing-room": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 1600
+  },
+  "office-glass": {
+    "widths": [
+      640,
+      1200,
+      1920
+    ],
+    "width": 1920,
+    "height": 1080
+  },
+  "carpenter": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 1600
+  },
+  "dining-window": {
+    "widths": [
+      640,
+      1200,
+      1920
+    ],
+    "width": 1920,
+    "height": 1080
+  },
+  "swatches": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 1600
+  },
+  "evening-stair": {
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "width": 1200,
+    "height": 1600
+  },
+  "scene-lounge": {
+    "widths": [
+      800,
+      1440,
+      2200
+    ],
+    "width": 2200,
+    "height": 1238
+  },
+  "scene-apartment": {
+    "widths": [
+      800,
+      1440,
+      2200
+    ],
+    "width": 2200,
+    "height": 1238
+  },
+  "scene-dusk": {
+    "widths": [
+      800,
+      1440,
+      2200
+    ],
+    "width": 2200,
+    "height": 1238
+  },
+  "feel-warm": {
+    "widths": [
+      320,
+      640
+    ],
+    "width": 640,
+    "height": 480
+  },
+  "feel-light": {
+    "widths": [
+      320,
+      640
+    ],
+    "width": 640,
+    "height": 480
+  },
+  "feel-dark": {
+    "widths": [
+      320,
+      640
+    ],
+    "width": 640,
+    "height": 480
+  }
+}
